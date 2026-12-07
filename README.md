@@ -12,10 +12,14 @@ Personal cybersecurity portfolio for Mohamed Rabia, published with GitHub Pages 
 
 ```text
 .
-├── index.html                 # Main portfolio page
-├── styles.css                 # Design system and responsive layout
-├── script.js                  # Navigation, reveal animations, active section state
-├── 404.html                   # GitHub Pages not-found page
+├── index.html                       # Editorial portfolio home
+├── styles.css                       # Design system and responsive layout
+├── script.js                        # Navigation, reveal, terminal story, expertise tabs
+├── 404.html                         # GitHub Pages not-found page
+├── projects/
+│   └── graduation-project.html      # Case File 001
+├── research/
+│   └── index.html                   # Research log and empty state
 ├── assets/
 │   ├── favicon.svg
 │   ├── og-image.png
@@ -25,9 +29,15 @@ Personal cybersecurity portfolio for Mohamed Rabia, published with GitHub Pages 
 └── sitemap.xml
 ```
 
-## Local preview
+## Content model
 
-Because there is no build step, any static server works:
+- **Public evidence** is linked to a case file or repository.
+- **Focus areas** are labeled as current direction, not completed work.
+- **Unverified claims** are explicitly separated from GNS3-verified facts.
+
+The interactive terminal on the homepage is a guided narrative. It does not execute commands or simulate security scans.
+
+## Local preview
 
 ```powershell
 python -m http.server 8080
@@ -35,18 +45,17 @@ python -m http.server 8080
 
 Then open <http://127.0.0.1:8080>.
 
-## Adding a project
+## Adding a project case file
 
-1. Add a new project card to the `#projects` section in `index.html`.
-2. Put project images under `assets/`.
-3. Link to the repository, architecture notes, or writeup.
-4. Keep claims accurate: mark what is verified separately from what is documented but unconfirmed.
+1. Copy `projects/graduation-project.html` to a new descriptive filename.
+2. Update the title, metadata, brief, evidence, and links.
+3. Add a card and index entry in the `#case-files` section of `index.html`.
+4. Keep verified, documented-only, and unverified claims clearly separated.
+5. Do not include credentials, personal data, or third-party target details.
 
-## Content policy
+## Adding a research entry
 
-- No invented certifications, employers, statistics, or contact details.
-- Tools are listed only when they appear in public work.
-- The featured network project distinguishes GNS3-verified details from configuration claims that exist only in the original PPTX/DOCX.
+Use the entry template in `research/index.html`. Each entry should include area, status, summary, environment, evidence, limitations, and disclosure state.
 
 ## Deployment
 
