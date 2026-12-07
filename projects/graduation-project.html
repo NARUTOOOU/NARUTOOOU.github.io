@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case File 001 | Enterprise Network Security Lab</title>
+  <meta name="description" content="Case file for the Enterprise Network Security Lab: a two-site GNS3 topology with Cisco Layer 2/3 switching, VLAN segmentation, and FortiGate firewall pairs.">
+  <meta name="theme-color" content="#06090d">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://narutooou.github.io/projects/graduation-project.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://narutooou.github.io/projects/graduation-project.html">
+  <meta property="og:title" content="Case File 001 | Enterprise Network Security Lab">
+  <meta property="og:description" content="A two-site GNS3 enterprise network with Cisco switching, VLAN segmentation, and FortiGate firewall pairs.">
+  <meta property="og:image" content="https://narutooou.github.io/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="page-subpage">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <nav class="nav shell" aria-label="Primary">
+      <a class="brand" href="../index.html" aria-label="Mohamed Rabia, home">
+        <span class="brand-mark" aria-hidden="true">MR</span>
+        <span class="brand-copy"><strong>Mohamed Rabia</strong><span>Application Security</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="sr-only">Toggle navigation</span><span></span><span></span></button>
+      <div class="nav-links" id="nav-links">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#story">Story</a>
+        <a href="../index.html#expertise">Expertise</a>
+        <a href="../index.html#case-files">Case Files</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#journey">Journey</a>
+        <a class="nav-cta" href="../index.html#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="subpage-hero">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><span><a href="../index.html">Home</a></span><span><a href="../index.html#case-files">Case Files</a></span><span>001</span></nav>
+        <h1>Enterprise Network Security Lab</h1>
+        <p class="lede">A two-site enterprise network documented in GNS3, with Cisco Layer 2/3 switching, five VLANs per site, FortiGate firewall pairs, and original DEPI academic materials preserved.</p>
+        <div class="subpage-meta"><span>CASE 001</span><span>NETWORK SECURITY</span><span>PUBLIC</span><span>ACADEMIC TEAM PROJECT</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell case-layout">
+        <article class="prose">
+          <h2>Brief</h2>
+          <p>This case file covers a graduation project for the Digital Egypt Pioneers Initiative (DEPI). The repository preserves the original presentation, written documentation, and GNS3 backup, and adds a documentation layer that separates evidence from claims.</p>
+          <p>The design has two sites: <strong>HQ</strong> and <strong>Secondary</strong>. Each site contains five access switches with two VPCS hosts each, a pair of L3 switches, a further L3 switch, and a FortiGate pair. The firewall pairs are cross-connected, and Cloud bridge nodes attach the lab to host-side interfaces.</p>
+
+          <figure class="topology-figure">
+            <img src="../assets/graduation-topology.svg" alt="GNS3 topology of the DEPI enterprise network lab with HQ and Secondary sites." loading="lazy" decoding="async">
+            <figcaption>Topology generated from the saved GNS3 project coordinates and links. The diagram is a static representation, not live telemetry.</figcaption>
+          </figure>
+
+          <h2>Topology snapshot</h2>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <tbody>
+                <tr><th>Saved topology</th><td>53 nodes and 67 links</td></tr>
+                <tr><th>Sites</th><td>HQ and Secondary</td></tr>
+                <tr><th>Access layer</th><td>Five access switches per site, two VPCS hosts per switch</td></tr>
+                <tr><th>Firewalls</th><td>Four FortiGate 7.0.9 QEMU nodes, two per site</td></tr>
+                <tr><th>Other nodes</th><td>Two Ethernet switches, seven Cloud bridges, three Cisco 7200 routers, and one VMware Windows Server 2019 node</td></tr>
+                <tr><th>Unconnected in the saved project</th><td>Three Cisco 7200 routers and one Cloud node</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>VLAN and subnet plan</h2>
+          <p>The <code>/24</code> access networks appear in both the GNS3 drawing annotations and the original DOCX. The department mapping is site-specific.</p>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Site</th><th>VLAN</th><th>Department</th><th>Subnet</th></tr></thead>
+              <tbody>
+                <tr><td>HQ</td><td>10</td><td>Finance</td><td><code>192.168.1.0/24</code></td></tr>
+                <tr><td>HQ</td><td>20</td><td>Marketing</td><td><code>192.168.2.0/24</code></td></tr>
+                <tr><td>HQ</td><td>30</td><td>Sales</td><td><code>192.168.3.0/24</code></td></tr>
+                <tr><td>HQ</td><td>40</td><td>HR</td><td><code>192.168.4.0/24</code></td></tr>
+                <tr><td>HQ</td><td>50</td><td>IT</td><td><code>192.168.5.0/24</code></td></tr>
+                <tr><td>Secondary</td><td>10</td><td>IT</td><td><code>10.1.1.0/24</code></td></tr>
+                <tr><td>Secondary</td><td>20</td><td>HR</td><td><code>20.1.1.0/24</code></td></tr>
+                <tr><td>Secondary</td><td>30</td><td>Marketing</td><td><code>30.1.1.0/24</code></td></tr>
+                <tr><td>Secondary</td><td>40</td><td>Sales</td><td><code>40.1.1.0/24</code></td></tr>
+                <tr><td>Secondary</td><td>50</td><td>Finance</td><td><code>50.1.1.0/24</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Documented only:</strong> DSW-1 SVI <code>.254</code>, DSW-2 SVI <code>.253</code>, and HSRP virtual gateway <code>.100</code>. These values are not verified by a device configuration in the repository.</p>
+
+          <h2>Verified from GNS3</h2>
+          <ul>
+            <li>The saved project contains 53 nodes and 67 links across two sites.</li>
+            <li>Each site has five access switches with two VPCS hosts each.</li>
+            <li>Each access switch connects to both members of an L3 switch pair.</li>
+            <li>The L3 pair is cross-connected and connects onward to another L3 switch.</li>
+            <li>That L3 switch connects to both FortiGate VMs at the site.</li>
+            <li>The FortiGate pairs are cross-connected on Port5 and Port6.</li>
+            <li>The <code>/24</code> VLAN annotations match the HQ and Secondary tables above.</li>
+          </ul>
+
+          <h2>Documented in PPTX/DOCX only</h2>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Topic</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>VTP, 802.1Q trunks, DTP</td><td>Documented only</td></tr>
+                <tr><td>STP priorities</td><td>Unverified / source conflict</td></tr>
+                <tr><td>Port security</td><td>Documented only</td></tr>
+                <tr><td>HSRP</td><td>Unverified / source conflict</td></tr>
+                <tr><td>L3 EtherChannel</td><td>Documented only; parallel links are visible in GNS3</td></tr>
+                <tr><td>OSPF Area 0</td><td>Documented only</td></tr>
+                <tr><td>FortiGate policies and security profiles</td><td>Documented only</td></tr>
+                <tr><td>IPsec VPN</td><td>Documented only</td></tr>
+                <tr><td>Active-passive HA</td><td>Documented only</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Source conflicts and open questions</h2>
+          <ul>
+            <li>The PPTX and DOCX disagree about HSRP active VLAN assignments.</li>
+            <li>The DOCX repeats an STP section with different priority splits.</li>
+            <li>The generic GNS3 node names are not fully mapped to the DOCX role names DSW-1, DSW-2, and Core.</li>
+            <li>Several <code>/30</code> annotations are not mapped to specific links consistently.</li>
+            <li>The role of the VMware Windows Server 2019 node is not documented.</li>
+            <li>The three unconnected Cisco 7200 routers may be leftovers or reserved for a later phase; the source does not say.</li>
+          </ul>
+
+          <h2>Security note</h2>
+          <div class="callout warning">
+            <strong>Original academic files contain lab-only credentials and personal attribution.</strong>
+            <p>Treat any credential in the original PPTX or DOCX as exposed and do not reuse it. This case file does not reproduce those values. Adding a warning does not remove the exposure from the published originals; the files would need to be replaced or removed to do that. The originals are preserved unchanged in this repository.</p>
+          </div>
+
+          <h2>What is not included</h2>
+          <ul>
+            <li>Device startup configurations or running-config output.</li>
+            <li>FortiGate configuration exports or tunnel secrets.</li>
+            <li>Cisco, FortiGate, or VMware images.</li>
+            <li>Any credential values.</li>
+          </ul>
+        </article>
+
+        <aside class="aside-stack" aria-label="Case file details">
+          <div class="aside-card">
+            <h2>Case metadata</h2>
+            <p><strong>Type:</strong> Academic team project<br><strong>Program:</strong> DEPI<br><strong>Status:</strong> Public archive<br><strong>Primary evidence:</strong> GNS3 backup</p>
+          </div>
+          <div class="aside-card">
+            <h2>Documents</h2>
+            <div class="aside-links">
+              <a href="https://github.com/NARUTOOOU/graduation-project">Repository <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/NARUTOOOU/graduation-project/blob/main/docs/ARCHITECTURE.md">Architecture notes <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/NARUTOOOU/graduation-project/blob/main/docs/VLANS-AND-SUBNETS.md">VLAN notes <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/NARUTOOOU/graduation-project/blob/main/docs/assets/topology.svg">Topology SVG <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="aside-card">
+            <h2>Evidence standard</h2>
+            <p>Claims are labeled as verified from GNS3, documented only in the original materials, or unverified because the sources disagree.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><a class="footer-brand" href="../index.html">Mohamed Rabia</a><p>Application security · Android · Network &amp; infrastructure</p></div>
+      <nav aria-label="Footer"><a href="../index.html#about">About</a><a href="../index.html#case-files">Case Files</a><a href="../research/index.html">Research</a><a href="https://github.com/NARUTOOOU">GitHub</a></nav>
+      <p class="footer-legal">© <span id="year">2026</span> Mohamed Rabia · Static site · GitHub Pages</p>
+    </div>
+  </footer>
+  <script src="../script.js" defer></script>
+</body>
+</html>
