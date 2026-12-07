@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://narutoooou.github.io/sitemap.xml
+Sitemap: https://narutooou.github.io/sitemap.xml
