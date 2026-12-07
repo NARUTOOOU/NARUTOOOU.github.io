@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://narutoooou.github.io/sitemap.xml
