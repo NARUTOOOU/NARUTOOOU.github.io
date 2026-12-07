@@ -1,6 +1,6 @@
 # NARUTOOOU.github.io
 
-Personal cybersecurity portfolio for Mohamed Rabia, published with GitHub Pages at <https://narutoooou.github.io>.
+Personal cybersecurity portfolio for Mohamed Rabia, published with GitHub Pages at <https://narutooou.github.io>.
 
 ## Stack
 
